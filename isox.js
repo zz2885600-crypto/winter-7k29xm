@@ -12,7 +12,7 @@
   }catch(e){}
   window.__ISOX_MOBILE__ = mobile;
   window.__ISOX_LITE__ = q.has('lite');
-  window.__ISOX_PHOTOS__ = [1, 2, 3, 4, 5, 6, 7, 8].map(function (i) { return './photos/' + i + '.jpg'; });
+  window.__ISOX_PHOTOS__ = [1, 2, 3, 4, 5, 6, 7, 8].map(function (i) { return './photos/' + i + '.jpg?v=20261219-mobile'; });
 
   // 2026-12-25 00:00 Asia/Seoul (UTC+9, no DST) = 2026-12-24 15:00 UTC
   var TARGET = Date.UTC(2026, 11, 24, 15, 0, 0);
