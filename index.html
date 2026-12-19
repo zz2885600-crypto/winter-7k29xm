@@ -1,26 +1,22 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" translate="no">
   <head>
+    <meta charset="UTF-8" /><meta name="google" content="notranslate"><link rel="icon" href="data:,">
     <meta name="robots" content="noindex, nofollow" />
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Merry Christmas · I-SOX</title>
-    <!-- Tailwind CSS is bundled locally via @tailwindcss/vite; MediaPipe scripts load on-demand -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,700&family=Noto+Serif+SC:wght@400;600;700&family=Cormorant+Garamond:ital@1&display=swap" rel="stylesheet">
     <style>
       body {
         margin: 0;
         overflow: hidden;
         background-color: #070b18;
-        font-family: 'Noto Serif SC', 'Playfair Display', serif;
+        font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
       }
       canvas {
         touch-action: none;
       }
       .font-display {
-        font-family: 'Playfair Display', 'Noto Serif SC', serif;
+        font-family: 'Playfair Display', Georgia, serif;
       }
       .custom-scrollbar::-webkit-scrollbar { width: 4px; }
       .custom-scrollbar::-webkit-scrollbar-track { background: rgba(255,255,255,0.03); }
@@ -34,17 +30,63 @@
         0% { background-position: 0% 0%; }
         100% { background-position: 0% 200%; }
       }
-    </style>
-        <script type="importmap">
-      {
-        "imports": {
-          "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
-        }
+
+      /* Photo lightbox */
+      .isox-lb { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center;
+        background: rgba(4,6,14,0.88); opacity: 0; pointer-events: none; transition: opacity .35s ease; }
+      .isox-lb.open { opacity: 1; pointer-events: auto; }
+      .isox-lb img { max-width: 88vw; max-height: 80vh; border-radius: 10px; border: 2px solid rgba(255,217,138,.55);
+        box-shadow: 0 20px 60px rgba(0,0,0,.6), 0 0 40px rgba(255,200,110,.15); transform: scale(.9); transition: transform .4s cubic-bezier(.2,.8,.2,1); }
+      .isox-lb.open img { transform: scale(1); }
+      .lb-btn { position: absolute; border: 1px solid rgba(255,217,138,.4); background: rgba(10,14,30,.6); color: #ffd98a;
+        width: 44px; height: 44px; border-radius: 50%; font-size: 26px; line-height: 1; cursor: pointer; }
+      .lb-close { top: max(16px, env(safe-area-inset-top)); right: 16px; }
+      .lb-prev { left: 12px; top: 50%; transform: translateY(-50%); }
+      .lb-next { right: 12px; top: 50%; transform: translateY(-50%); }
+      .lb-count { position: absolute; bottom: max(18px, env(safe-area-inset-bottom)); color: rgba(255,217,138,.8); font-size: 13px; letter-spacing: .2em; }
+
+      /* Christmas celebration */
+      .isox-fx { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 5; pointer-events: none; }
+      .isox-static { position: fixed; inset: 0; z-index: 40; background: radial-gradient(circle at 50% 30%, #1a2340, #070b18 70%); }
+      .isox-wish { position: fixed; left: 50%; bottom: max(84px, calc(env(safe-area-inset-bottom) + 72px)); z-index: 50;
+        width: min(440px, 88vw); box-sizing: border-box; padding: 18px 22px 14px; text-align: center; color: #fff7e6;
+        background: rgba(8,11,24,.62); border: 1px solid rgba(255,217,138,.35); border-radius: 16px;
+        backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); box-shadow: 0 10px 40px rgba(0,0,0,.45);
+        opacity: 0; transform: translate(-50%, 16px); pointer-events: none; transition: opacity 2s ease, transform 2s ease; }
+      .isox-wish.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+      .isox-wish p { margin: 0; }
+      .isox-wish .w1 { font-style: italic; font-weight: 700; font-size: clamp(20px, 5.4vw, 28px); color: #ffd98a; text-shadow: 0 0 18px rgba(255,200,110,.45); }
+      .isox-wish .w2 { margin-top: 8px; font-size: clamp(13px, 3.6vw, 15px); line-height: 1.6; color: rgba(255,247,230,.88); }
+      .isox-wish .w3 { margin-top: 8px; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 16px; color: rgba(255,217,138,.85); }
+      .w-replay { margin-top: 10px; padding: 5px 14px; border-radius: 999px; border: 1px solid rgba(255,217,138,.4);
+        background: rgba(255,217,138,.08); color: #ffd98a; font-size: 12px; letter-spacing: .12em; cursor: pointer; }
+    
+      html,body,#root {width:100%;height:100%;height:100dvh;overflow:hidden;}
+      #root>div {height:100dvh;}
+      .isox-static{z-index:30;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#ffd98a;text-align:center;}
+      .isox-static svg{height:65vh;max-width:90vw}.isox-static p{font-size:32px;margin:0 0 10px}.isox-static small{font-size:13px}.isox-static button{margin:12px;padding:10px;color:#ffd98a;background:#171d30;border:1px solid #806738;border-radius:20px;}
+      .isox-lb{z-index:200}.isox-wish{z-index:50;bottom:60px}.isox-lb img{max-width:calc(100vw - 104px);object-fit:contain}
+      .isox-settings .isox-wish{opacity:0;pointer-events:none} .isox-lb:not(.open){visibility:hidden}
+      button{touch-action:manipulation}button:focus-visible{outline:2px solid #ffd98a;outline-offset:3px}
+      @media(max-width:650px){
+       #root .z-10.p-6{padding:18px 16px;}
+       #root h1{font-size:32px;line-height:1.12}
+       #root .z-10.p-6>div:first-child{display:block;}
+       #root .z-10.p-6>div:first-child>div:first-child{gap:10px;}
+       #root .z-10.p-6>div:first-child>div:last-child{position:absolute;right:14px;top:154px;}
+       #root .z-10.p-6>div:first-child>div:last-child>div:first-child{display:none}
+       #root p.text-sm{font-size:12px;letter-spacing:.04em;max-width:340px;line-height:1.5}
+       #root .tracking-\[0\.25em\]{letter-spacing:.03em;font-size:10px;}
+       #root .top-28{top:200px;right:12px;width:min(320px,calc(100vw - 24px));max-height:calc(100dvh - 220px)}
+       .isox-wish{bottom:56px;padding:14px 12px}.isox-wish .w1{font-size:21px}.isox-wish .w2{font-size:13px}
+       .intro-greeting p{letter-spacing:.06em!important;font-size:11px!important}
       }
-    </script>
-    <script type="module" src="./socks-bridge.js"></script>
-    <script type="module" crossorigin src="./assets/index-CZPyPNXc.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BeE7YxDE.css">
+      @media(prefers-reduced-motion:reduce){.isox-wish,.isox-lb{transition:none}}
+    </style>
+    <script src="./socks.js?v=0ad8593a6dec"></script>
+    <script src="./isox.js?v=dd5473334720"></script>
+    <script type="module" crossorigin src="./assets/app-227eea7f02cd.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/style-513f151639c8.css">
   </head>
   <body>
     <div id="root"></div>
